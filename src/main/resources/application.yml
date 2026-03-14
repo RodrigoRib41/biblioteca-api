@@ -1,0 +1,45 @@
+# ─────────────────────────────────────────────────────────────
+# application.yml — Configuración principal (producción/local)
+# ─────────────────────────────────────────────────────────────
+spring:
+  application:
+    name: biblioteca-api
+
+  # ── Base de datos PostgreSQL ──────────────────────────────
+  datasource:
+    url: jdbc:postgresql://localhost:5432/biblioteca_db
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+
+
+  # ── JPA / Hibernate ───────────────────────────────────────
+  jpa:
+    hibernate:
+      # validate: verifica que el schema coincide con las entidades (producción)
+      # update:   actualiza el schema automáticamente (desarrollo)
+      # create:   recrea el schema en cada arranque (tests)
+      ddl-auto: update
+    show-sql: true                           # log de queries SQL
+    properties:
+      hibernate:
+        format_sql: true                     # SQL formateado y legible
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  # ── Jackson (serialización JSON) ──────────────────────────
+  jackson:
+    default-property-inclusion: non_null    # no serializa campos null
+    serialization:
+      write-dates-as-timestamps: false       # fechas en ISO 8601
+
+# ── Servidor ──────────────────────────────────────────────────
+server:
+  port: 8080
+  error:
+    include-message: always                  # mensajes de error en respuesta
+
+# ── OpenAPI / Swagger ──────────────────────────────────────────
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html                   # UI en http://localhost:8080/swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
